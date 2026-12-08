@@ -284,3 +284,39 @@ button { border: 0; }
   .footer > span { margin-left: auto; }
   .add-panel { width: calc(100% - 24px); margin: auto 12px; }
 }
+
+@media (max-width: 430px) {
+  .navbar { height: 62px; padding: 0 10px; gap: 6px; }
+  .brand { min-width: 34px; }
+  .brand > span:last-child { display: none; }
+  .brand-mark { width: 36px; height: 36px; }
+  .nav-actions { gap: 5px; }
+  .nav-bookings,
+  .theme-button,
+  .add-button { width: 36px; height: 36px; }
+  .language-select select {
+    min-width: 76px;
+    width: 76px;
+    height: 36px;
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .hero { padding: 28px 12px 24px; }
+  .hero h1 { font-size: 38px; letter-spacing: -2px; }
+  .hero-description { font-size: 14px; }
+  .search-box { height: 54px; padding-left: 12px; }
+  .search-box button { min-width: 82px; height: 40px; }
+  .hero-art { height: 230px; }
+  .hero-circle { width: 220px; height: 220px; }
+  .tool-illustration { width: 170px; }
+  .float-chip { font-size: 10px; }
+  .chip-one { top: 42px; }
+  .chip-two { bottom: 56px; }
+  .chip-three { bottom: 25px; }
+  .tool-section { padding-inline: 12px; }
+  .tool-image-wrap { height: 200px; }
+  .section-heading h2 { font-size: 22px; }
+  .sort-control select { max-width: 118px; font-size: 12px; }
+  .categories { padding-inline: 12px; }
+  .footer { padding-inline: 12px; }
+}
