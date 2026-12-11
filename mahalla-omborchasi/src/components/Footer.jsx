@@ -2,6 +2,11 @@ import { translations } from '../data/toolsData'
 
 export default function Footer({ language }) {
   const t = translations[language]
+  const location = language === 'ru'
+    ? 'Ташкентская область, улица Нурафшон 12'
+    : language === 'en'
+      ? 'Tashkent region, Nurafshon Street 12'
+      : 'Toshkent viloyati, Nurafshon ko‘chasi 12'
   return (
     <footer className="footer">
       <a className="brand footer-brand" href="#">
@@ -11,6 +16,7 @@ export default function Footer({ language }) {
         <span>Mahalla <strong>Ombori</strong></span>
       </a>
       <p>{t.footerText}</p>
+      <address className="footer-location">📍 {location}</address>
       <span>© 2026 Mahalla Ombori</span>
     </footer>
   )

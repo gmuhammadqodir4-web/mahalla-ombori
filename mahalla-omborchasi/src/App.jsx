@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Route, Routes, useNavigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Categories from './components/Categories'
@@ -6,19 +7,24 @@ import ToolSection from './components/ToolSection'
 import BookingPanel from './components/BookingPanel'
 import AddToolForm from './components/AddToolForm'
 import Footer from './components/Footer'
+import ToolDetails from './components/ToolDetails'
+import { AboutPage, ProductsPage, StorePage } from './components/Pages'
 import { initialTools, translations } from './data/toolsData'
 
 function App() {
+  const navigate = useNavigate()
   const [tools, setTools] = useState(initialTools)
   const [search, setSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('all')
   const [sortBy, setSortBy] = useState('popular')
   const [bookings, setBookings] = useState([])
-  const [bookingOpen, setBookingOpen] = useState(false)
   const [addOpen, setAddOpen] = useState(false)
-  const [theme, setTheme] = useState('light')
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light')
   const [language, setLanguage] = useState('uz')
   const t = translations[language]
+  const closeBookings = () => {
+    navigate('/')
+  }
 
   const visibleTools = useMemo(() => {
     const query = search.toLowerCase().trim()
@@ -40,15 +46,15 @@ function App() {
     })
   }, [tools, search, activeCategory, sortBy, t])
 
-  function handleBook(tool, day) {
+  function handleBook(tool, day, dateLabel = '') {
     const dayNames = language === 'ru'
       ? ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота']
       : language === 'en'
         ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
         : ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba']
     setBookings((current) => {
-      if (current.some((booking) => booking.id === tool.id && booking.day === day)) return current
-      return [...current, { ...tool, day, dayName: dayNames[day] }]
+      if (current.some((booking) => booking.id === tool.id && booking.day === day && booking.dateLabel === dateLabel)) return current
+      return [...current, { ...tool, day, dayName: dayNames[day], dateLabel }]
     })
     setTools((current) => current.map((item) => (
       item.id === tool.id
@@ -81,10 +87,14 @@ function App() {
     <div className="app-shell" data-theme={theme}>
       <Navbar
         bookingCount={bookings.length}
-        onBookingsClick={() => setBookingOpen(true)}
+        onBookingsClick={() => navigate('/bookings')}
         onAddClick={() => setAddOpen(true)}
         theme={theme}
-        onThemeChange={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}
+        onThemeChange={() => setTheme((current) => {
+          const nextTheme = current === 'light' ? 'dark' : 'light'
+          localStorage.setItem('theme', nextTheme)
+          return nextTheme
+        })}
         language={language}
         onLanguageChange={(value) => {
           setLanguage(value)
@@ -93,26 +103,35 @@ function App() {
         }}
       />
       <main>
-        <Hero search={search} onSearchChange={setSearch} language={language} />
-        <Categories activeCategory={activeCategory} onCategoryChange={setActiveCategory} language={language} />
-        <ToolSection
-          tools={visibleTools}
-          sortBy={sortBy}
-          onSortChange={setSortBy}
-          onBook={handleBook}
-          onViewBookings={() => setBookingOpen(true)}
-          language={language}
-        />
+        <Routes>
+          <Route path="/" element={
+            <>
+              <Hero search={search} onSearchChange={setSearch} language={language} />
+              <Categories activeCategory={activeCategory} onCategoryChange={setActiveCategory} language={language} />
+              <ToolSection
+                tools={visibleTools}
+                sortBy={sortBy}
+                onSortChange={setSortBy}
+                onBook={handleBook}
+                language={language}
+              />
+            </>
+          } />
+          <Route path="/tool/:id" element={<ToolDetails tools={tools} onBook={handleBook} language={language} />} />
+          <Route path="/products" element={<ProductsPage tools={tools} language={language} />} />
+          <Route path="/about" element={<AboutPage language={language} />} />
+          <Route path="/store" element={<StorePage language={language} />} />
+          <Route path="/bookings" element={
+            <BookingPanel
+              bookings={bookings}
+              onClose={closeBookings}
+              onRemove={handleRemoveBooking}
+              language={language}
+            />
+          } />
+        </Routes>
       </main>
       <Footer language={language} />
-      {bookingOpen && (
-        <BookingPanel
-          bookings={bookings}
-          onClose={() => setBookingOpen(false)}
-          onRemove={handleRemoveBooking}
-          language={language}
-        />
-      )}
       {addOpen && <AddToolForm onClose={() => setAddOpen(false)} onAdd={handleAdd} language={language} />}
     </div>
   )

@@ -4,8 +4,8 @@ export default function BookingPanel({ bookings, onClose, onRemove, language }) 
   const t = translations[language]
   const locale = language === 'en' ? 'en-US' : language === 'ru' ? 'ru-RU' : 'uz-UZ'
   return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <aside className="booking-panel" role="dialog" aria-modal="true" aria-label={t.bookingsTitle}>
+    <section className="booking-page" aria-label={t.bookingsTitle}>
+      <aside className="booking-page-panel">
         <div className="panel-header">
           <div>
             <p className="section-kicker">{t.bookingsKicker}</p>
@@ -26,7 +26,7 @@ export default function BookingPanel({ bookings, onClose, onRemove, language }) 
                 <img src={booking.image} alt="" />
                 <div>
                   <h3>{booking.name}</h3>
-                  <p>{booking.dayName} · {booking.price.toLocaleString(locale)} {t.sum}</p>
+                  <p>{booking.dateLabel || booking.dayName} · {booking.price.toLocaleString(locale)} {t.sum}</p>
                 </div>
                 <button type="button" onClick={() => onRemove(index)} aria-label={`${booking.name} ${t.cancelBooking}`}>×</button>
               </article>
@@ -34,6 +34,6 @@ export default function BookingPanel({ bookings, onClose, onRemove, language }) 
           </div>
         )}
       </aside>
-    </div>
+    </section>
   )
 }

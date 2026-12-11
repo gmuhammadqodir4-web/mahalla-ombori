@@ -19,7 +19,7 @@ export default function AddToolForm({ onClose, onAdd, language }) {
   function submit(event) {
     event.preventEvent?.()
     event.preventDefault()
-    if (!form.name.trim() || !form.price) return
+    if (!form.name.trim() || !form.price || !form.image.trim()) return
     onAdd({
       id: Date.now(),
       name: form.name.trim(),
@@ -59,7 +59,7 @@ export default function AddToolForm({ onClose, onAdd, language }) {
             </select>
           </label>
           <label>{t.dailyPrice} ({t.sum})<input name="price" type="number" min="1000" value={form.price} onChange={updateField} placeholder={t.pricePlaceholder} required /></label>
-          <label>{t.imageLink} ({t.optional})<input name="image" type="url" value={form.image} onChange={updateField} placeholder="https://..." /></label>
+          <label>{t.imageLink}<input name="image" type="url" value={form.image} onChange={updateField} placeholder="https://..." required /></label>
           <button type="submit" className="submit-tool">{t.submitTool}</button>
         </form>
       </section>

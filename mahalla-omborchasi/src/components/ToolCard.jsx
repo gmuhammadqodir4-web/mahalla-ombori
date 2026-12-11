@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { translations } from '../data/toolsData'
 
-export default function ToolCard({ tool, onBook, onViewBookings, language }) {
+export default function ToolCard({ tool, language }) {
+  const navigate = useNavigate()
   const t = translations[language]
   const dayNames = language === 'ru'
     ? ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
@@ -11,15 +13,10 @@ export default function ToolCard({ tool, onBook, onViewBookings, language }) {
   const [imageFailed, setImageFailed] = useState(false)
   const [selectedDay, setSelectedDay] = useState(null)
 
-  function handleBook() {
-    if (selectedDay === null) return
-    onBook(tool, selectedDay)
-    setSelectedDay(null)
-  }
-
   return (
+    <>
     <article className="tool-card">
-      <div className="tool-image-wrap">
+      <div className="tool-image-wrap" onClick={() => navigate(`/tool/${tool.id}`)}>
         {tool.image && !imageFailed ? (
           <img
             src={tool.image}
@@ -61,17 +58,15 @@ export default function ToolCard({ tool, onBook, onViewBookings, language }) {
         </div>
         <div className="card-footer">
           <div className="price"><strong>{tool.price.toLocaleString(language === 'en' ? 'en-US' : language === 'ru' ? 'ru-RU' : 'uz-UZ')}</strong><span> {t.perDay}</span></div>
-          {selectedDay !== null ? (
-            <button className="book-button" type="button" onClick={handleBook} onDoubleClick={onViewBookings}>
-              {t.book}
-            </button>
-          ) : (
-            <button className="book-button muted" type="button" onClick={() => setSelectedDay(tool.available[0] ?? 0)}>
-              {t.selectDay}
-            </button>
-          )}
+          <button className="details-button" type="button" onClick={() => navigate(`/tool/${tool.id}`)}>
+            {t.details}
+          </button>
+          <button className="book-button" type="button" onClick={() => navigate(`/tool/${tool.id}`)}>
+            {t.book}
+          </button>
         </div>
       </div>
     </article>
+    </>
   )
 }

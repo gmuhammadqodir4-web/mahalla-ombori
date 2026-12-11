@@ -1,7 +1,7 @@
 import ToolCard from './ToolCard'
 import { translations } from '../data/toolsData'
 
-export default function ToolSection({ tools, sortBy, onSortChange, onBook, onViewBookings, language }) {
+export default function ToolSection({ tools, sortBy, onSortChange, language }) {
   const t = translations[language]
   return (
     <section className="tool-section" id="tools">
@@ -23,7 +23,7 @@ export default function ToolSection({ tools, sortBy, onSortChange, onBook, onVie
       {tools.length > 0 ? (
         <div className="tool-grid">
           {tools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} onBook={onBook} onViewBookings={onViewBookings} language={language} />
+            <ToolCard key={tool.id} tool={tool} language={language} />
           ))}
         </div>
       ) : (
